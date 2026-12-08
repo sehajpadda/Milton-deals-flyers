@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiltonDeals — Local &amp; Major Retailer Coupons + Flyers in Milton, ON</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef2f7;
+      --text: #131926;
+      --muted: #556075;
+      --border: #dce3ef;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent: #0f766e;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --shadow: 0 4px 16px rgba(19, 25, 38, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--surface-alt);
+    }
+
+    button.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+    }
+
+    button.active-vote {
+      background: #dbeafe;
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+
+    button.small {
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+
+    .ad-banner {
+      margin: 16px auto 0;
+      background: linear-gradient(120deg, #eff6ff, #ecfdf5);
+      border: 1px dashed #93c5fd;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ad-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-right: 8px;
+    }
+
+    .search-box {
+      margin: 18px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    textarea {
+      width: 100%;
+      font: inherit;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .store-popups {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    .store-popup-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-alt);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .store-popup-card img {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .active-store-banner {
+      margin: 16px 0;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    section {
+      margin: 26px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-alt);
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .store-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: #ccfbf1;
+      padding: 2px 8px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.02rem;
+    }
+
+    .offer-text {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+    }
+
+    .code-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .vote-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .score-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+    }
+
+    .flyer-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .flyer-tabs button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .price-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sale-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--danger);
+    }
+
+    .orig-price {
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .save-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--success);
+      background: #dcfce7;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .store-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: var(--shadow);
+    }
+
+    .store-card:hover {
+      border-color: var(--primary);
+    }
+
+    .store-card img {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .map-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    #milton-map {
+      width: 100%;
+      min-height: 340px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .map-fallback-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      padding: 12px;
+    }
+
+    .map-loc-item {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 520px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+    }
+
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .comment-item {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.9rem;
+    }
+
+    .barcode-box {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--text);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px 0 36px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="home-reset-link">
+        <span>MiltonDeals</span>
+        <span class="brand-badge">Milton, ON</span>
+      </a>
+      <div class="header-actions" id="auth-controls"></div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <div class="ad-banner">
+      <div>
+        <span class="ad-tag">Sponsored</span>
+        <strong>Main St E Local Showcase:</strong> Promote your Milton shop, flyer drop, or seasonal offer to local bargain hunters.
+      </div>
+      <button class="small primary" id="open-ad-modal-btn">Advertise With Us</button>
+    </div>
+
+    <div class="search-box">
+      <div class="search-row">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search coupons, items, or Milton stores (e.g., Walmart, No Frills, Best Buy, coffee)..."
+          aria-label="Search coupons or stores"
+        />
+        <button class="small" id="clear-search-btn">Clear</button>
+      </div>
+      <div class="store-popups" id="store-search-popups"></div>
+    </div>
+
+    <div class="active-store-banner" id="active-store-banner" style="display: none;">
+      <div>
+        <strong id="active-store-name"></strong> — <span id="active-store-addr"></span>
+      </div>
+      <button class="small" id="exit-store-btn">Show All Milton Stores</button>
+    </div>
+
+    <section id="flyers-section">
+      <div class="section-head">
+        <h2>Weekly Flyers &amp; Price Drops</h2>
+        <span class="section-sub">Compare sale price vs. regular shelf price</span>
+      </div>
+      <div class="flyer-tabs" id="flyer-tabs"></div>
+      <div class="grid-4" id="flyers-grid"></div>
+    </section>
+
+    <section id="top-picks-section">
+      <div class="section-head">
+        <h2>Top Picks in Milton</h2>
+        <span class="section-sub">Highest-rated local &amp; retail offers</span>
+      </div>
+      <div class="grid-3" id="top-picks-grid"></div>
+    </section>
+
+    <section id="best-sellers-section">
+      <div class="section-head">
+        <h2>Best Sellers</h2>
+        <span class="section-sub">Most-claimed coupon codes right now</span>
+      </div>
+      <div class="grid-3" id="best-sellers-grid"></div>
+    </section>
+
+    <section id="top-stores-section">
+      <div class="section-head">
+        <h2>Top Stores</h2>
+        <span class="section-sub">Click a store to view all its active coupons</span>
+      </div>
+      <div class="grid-4" id="top-stores-grid"></div>
+    </section>
+
+    <div class="ad-banner">
+      <div>
+        <span class="ad-tag">Ad Slot</span>
+        <strong>Grocery &amp; Household Circulars:</strong> Fresh weekly markdowns across Milton grocers and big-box aisles.
+      </div>
+      <button class="small" id="open-ad-modal-btn-2">Media Kit &amp; Rates</button>
+    </div>
+
+    <section id="all-coupons-section">
+      <div class="section-head">
+        <h2>All Active Coupons</h2>
+        <span class="section-sub" id="coupon-count-label"></span>
+      </div>
+      <div class="grid-3" id="all-coupons-grid"></div>
+    </section>
+
+    <section id="map-section">
+      <div class="section-head">
+        <h2>Milton Store Locations Map</h2>
+        <span class="section-sub">Participating retailers in Milton, Ontario</span>
+      </div>
+      <div class="map-panel">
+        <div id="milton-map"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>MiltonDeals</strong> — Community coupon &amp; flyer directory for Milton, Ontario. Deals with net votes below 0 (Likes minus Dislikes) are automatically removed.
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="auth-modal-title">Log In to MiltonDeals</h3>
+        <button class="small" data-close="auth-modal">Close</button>
+      </div>
+      <form id="auth-form">
+        <div id="signup-name-group" style="display: none; margin-bottom: 10px;">
+          <label for="auth-name">Display Name</label>
+          <input type="text" id="auth-name" placeholder="e.g., Alex M." />
+        </div>
+        <div style="margin-bottom: 10px;">
+          <label for="auth-email">Email</label>
+          <input type="email" id="auth-email" required placeholder="you@example.com" />
+        </div>
+        <div style="margin-bottom: 12px;">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" required placeholder="••••••••" />
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="submit" class="primary" id="auth-submit-btn">Log In</button>
+          <button type="button" id="toggle-auth-mode-btn">Create Account Instead</button>
+          <button type="button" id="demo-login-btn">Instant Demo Shopper</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="code-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="code-modal-title">Coupon Details</h3>
+        <button class="small" data-close="code-modal">Close</button>
+      </div>
+      <img id="code-modal-img" class="card-img" style="border-radius: 10px; margin-bottom: 12px;" alt="" />
+      <p id="code-modal-store" class="store-pill"></p>
+      <p id="code-modal-offer" class="offer-text" style="margin: 8px 0;"></p>
+      <div class="code-row">
+        <span class="code-val" id="code-modal-val"></span>
+        <button class="small primary" id="copy-code-btn">Copy Code</button>
+      </div>
+      <div class="barcode-box">
+        <div style="font-size: 0.78rem; color: var(--muted); margin-bottom: 6px;">In-Store Scan Pass</div>
+        <svg id="barcode-svg" width="220" height="54" viewBox="0 0 220 54" aria-label="Coupon Barcode"></svg>
+        <div id="barcode-caption" style="font-family: monospace; font-size: 0.85rem; margin-top: 4px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="comments-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="comments-modal-title">Shopper Comments</h3>
+        <button class="small" data-close="comments-modal">Close</button>
+      </div>
+      <div class="comment-list" id="comments-list"></div>
+      <form id="comment-form">
+        <label for="comment-input" style="display: block; margin-bottom: 6px; font-weight: 600;">Add a comment</label>
+        <textarea id="comment-input" rows="3" required placeholder="Share if this deal worked at the Milton store..."></textarea>
+        <div style="margin-top: 8px; display: flex; justify-content: flex-end;">
+          <button type="submit" class="primary small">Post Comment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="ad-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Advertise on MiltonDeals</h3>
+        <button class="small" data-close="ad-modal">Close</button>
+      </div>
+      <p class="offer-text">Reach shoppers in Milton, ON looking for weekly flyers and local store discounts.</p>
+      <form id="ad-form" style="margin-top: 12px;">
+        <div style="margin-bottom: 10px;">
+          <label for="ad-business">Business Name</label>
+          <input type="text" id="ad-business" required placeholder="e.g., Milton Corner Bakery" />
+        </div>
+        <div style="margin-bottom: 10px;">
+          <label for="ad-email">Contact Email</label>
+          <input type="email" id="ad-email" required placeholder="owner@business.ca" />
+        </div>
+        <div style="margin-bottom: 12px;">
+          <label for="ad-notes">Campaign Goal</label>
+          <textarea id="ad-notes" rows="2" placeholder="Sponsored banner, flyer feature, or coupon placement"></textarea>
+        </div>
+        <button type="submit" class="primary small">Request Ad Info</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "miltondeals_state_v1";
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function makeSvgDataUri(label, sublabel, bgStart, bgEnd) {
+        const safeLabel = escapeHtml(label || "MiltonDeal");
+        const safeSub = escapeHtml(sublabel || "Milton, ON");
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bgStart}"/>
+              <stop offset="100%" stop-color="${bgEnd}"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="320" fill="url(#g)"/>
+          <circle cx="520" cy="65" r="90" fill="rgba(255,255,255,0.14)"/>
+          <circle cx="80" cy="270" r="110" fill="rgba(255,255,255,0.10)"/>
+          <rect x="34" y="34" width="145" height="34" rx="17" fill="rgba(255,255,255,0.22)"/>
+          <text x="106" y="56" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">${safeSub}</text>
+          <text x="34" y="165" font-family="system-ui,sans-serif" font-size="34" font-weight="800" fill="#ffffff">${safeLabel}</text>
+          <text x="34" y="205" font-family="system-ui,sans-serif" font-size="17" font-weight="500" fill="rgba(255,255,255,0.9)">Verified Milton Offer</text>
+        </svg>`;
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
+      const STORES = [
+        { id: "superstore", name: "Real Canadian Superstore", address: "500 Bronte St S, Milton, ON", lat: 43.4952, lng: -79.8878, img: makeSvgDataUri("Superstore", "Grocery", "#b91c1c", "#ea580c") },
+        { id: "nofrills", name: "No Frills", address: "820 Main St E, Milton, ON", lat: 43.5162, lng: -79.8692, img: makeSvgDataUri("No Frills", "Hauler Deals", "#ca8a04", "#eab308") },
+        { id: "freshco", name: "FreshCo", address: "1050 Kennedy Cir, Milton, ON", lat: 43.5125, lng: -79.8565, img: makeSvgDataUri("FreshCo", "Fresh Produce", "#15803d", "#22c55e") },
+        { id: "ethnic", name: "Ethnic Supermarket", address: "611 Holly Ave, Milton, ON", lat: 43.5048, lng: -79.8782, img: makeSvgDataUri("Ethnic Market", "World Foods", "#c2410c", "#f97316") },
+        { id: "walmart", name: "Walmart Supercentre", address: "2510 Steeles Ave E, Milton, ON", lat: 43.5326, lng: -79.8588, img: makeSvgDataUri("Walmart", "Supercentre", "#1d4ed8", "#0284c7") },
+        { id: "bestbuy", name: "Best Buy", address: "1100 Maple Ave, Milton, ON", lat: 43.5038, lng: -79.8634, img: makeSvgDataUri("Best Buy", "Tech & Audio", "#1e3a8a", "#2563eb") },
+        { id: "cantire", name: "Canadian Tire", address: "1000 Maple Ave, Milton, ON", lat: 43.5049, lng: -79.8655, img: makeSvgDataUri("Canadian Tire", "Home & Auto", "#047857", "#059669") },
+        { id: "shoppers", name: "Shoppers Drug Mart", address: "420 Main St E, Milton, ON", lat: 43.5145, lng: -79.8789, img: makeSvgDataUri("Shoppers", "Pharmacy & Beauty", "#be123c", "#e11d48") },
+        { id: "troys", name: "Troy's Diner", address: "215 Main St E, Milton, ON", lat: 43.5131, lng: -79.8825, img: makeSvgDataUri("Troy's Diner", "Local Diner", "#7c2d12", "#b45309") },
+        { id: "escarpment", name: "Escarpment Coffee Roasters", address: "168 Main St E, Milton, ON", lat: 43.5126, lng: -79.8838, img: makeSvgDataUri("Escarpment", "Roastery", "#3f2e21", "#78350f") },
+        { id: "green", name: "The Green Eatery", address: "145 Main St E, Milton, ON", lat: 43.5122, lng: -79.8845, img: makeSvgDataUri("Green Eatery", "Fresh Bowls", "#166534", "#10b981") }
+      ];
+
+      const FLYERS = [
+        { id: "f1", storeId: "nofrills", title: "Crisp Russet Potatoes (3 lb bag)", salePrice: 0.99, origPrice: 1.20, img: makeSvgDataUri("$0.99 Potatoes", "Was $1.20", "#854d0e", "#ca8a04") },
+        { id: "f2", storeId: "freshco", title: "Roma Tomatoes (per lb)", salePrice: 0.99, origPrice: 1.20, img: makeSvgDataUri("$0.99 Tomatoes", "Was $1.20", "#b91c1c", "#ef4444") },
+        { id: "f3", storeId: "superstore", title: "No Name Canned Beans (540 ml)", salePrice: 0.99, origPrice: 1.20, img: makeSvgDataUri("$0.99 Beans", "Was $1.20", "#1e40af", "#3b82f6") },
+        { id: "f4", storeId: "ethnic", title: "Fresh Cilantro & Green Onion Bunch", salePrice: 0.79, origPrice: 1.15, img: makeSvgDataUri("$0.79 Herbs", "Was $1.15", "#15803d", "#16a34a") },
+        { id: "f5", storeId: "nofrills", title: "Large Yellow Onions (2 lb)", salePrice: 0.89, origPrice: 1.29, img: makeSvgDataUri("$0.89 Onions", "Was $1.29", "#9a3412", "#ea580c") },
+        { id: "f6", storeId: "freshco", title: "Compliments Pasta (450–900 g)", salePrice: 1.25, origPrice: 1.79, img: makeSvgDataUri("$1.25 Pasta", "Was $1.79", "#b45309", "#f59e0b") },
+        { id: "f7", storeId: "superstore", title: "Bananas (per lb)", salePrice: 0.59, origPrice: 0.79, img: makeSvgDataUri("$0.59 Bananas", "Was $0.79", "#a16207", "#eab308") },
+        { id: "f8", storeId: "ethnic", title: "Jasmine Rice Mini Pack (1 kg)", salePrice: 1.99, origPrice: 2.69, img: makeSvgDataUri("$1.99 Rice", "Was $2.69", "#0f766e", "#14b8a6") }
+      ];
+
+      const INITIAL_COUPONS = [
+        { id: "c1", storeId: "walmart", title: "Wireless Over-Ear Headphones", offer: "$25 off select wireless headphones", code: "MILTON25HP", claims: 420, topPick: false, bestSeller: true, likes: 38, dislikes: 4, img: makeSvgDataUri("Wireless Headphones", "Save $25", "#1d4ed8", "#4f46e5") },
+        { id: "c2", storeId: "bestbuy", title: "Studio Noise-Cancelling Headphones", offer: "$50 off flagship noise-cancelling headphones", code: "BBMILTON50", claims: 390, topPick: false, bestSeller: true, likes: 44, dislikes: 5, img: makeSvgDataUri("Studio Headphones", "Save $50", "#1e3a8a", "#0284c7") },
+        { id: "c3", storeId: "troys", title: "Classic Breakfast Combo", offer: "$4 off any breakfast platter before 11 AM", code: "TROYS4AM", claims: 315, topPick: true, bestSeller: false, likes: 52, dislikes: 2, img: makeSvgDataUri("Breakfast Combo", "$4 Off", "#9a3412", "#d97706") },
+        { id: "c4", storeId: "escarpment", title: "Freshly Roasted Coffee Beans (340 g)", offer: "15% off any whole-bean roast bag", code: "ROAST15", claims: 280, topPick: true, bestSeller: true, likes: 41, dislikes: 3, img: makeSvgDataUri("Coffee Beans", "15% Off", "#3f2e21", "#92400e") },
+        { id: "c5", storeId: "superstore", title: "Pantry & Bakery Bundle", offer: "$10 off $65+ grocery & bakery spend", code: "BRONTESAVE10", claims: 265, topPick: true, bestSeller: false, likes: 33, dislikes: 6, img: makeSvgDataUri("Grocery Bundle", "$10 Off $65", "#b91c1c", "#dc2626") },
+        { id: "c6", storeId: "nofrills", title: "Weekend Pantry Stock-Up", offer: "$8 off $50+ non-perishable pantry items", code: "FRILLS8", claims: 250, topPick: false, bestSeller: true, likes: 29, dislikes: 4, img: makeSvgDataUri("Pantry Stock-Up", "$8 Off $50", "#a16207", "#ca8a04") },
+        { id: "c7", storeId: "freshco", title: "Produce & Deli Savings", offer: "$6 off $40+ fresh produce & deli", code: "FRESHCO6", claims: 195, topPick: false, bestSeller: false, likes: 24, dislikes: 3, img: makeSvgDataUri("Produce & Deli", "$6 Off $40", "#15803d", "#16a34a") },
+        { id: "c8", storeId: "ethnic", title: "Spices, Sauces & Specialty Aisles", offer: "12% off specialty spices & sauces", code: "HOLLY12", claims: 210, topPick: true, bestSeller: false, likes: 31, dislikes: 2, img: makeSvgDataUri("Spices & Sauces", "12% Off", "#c2410c", "#ea580c") },
+        { id: "c9", storeId: "cantire", title: "Auto & Home Tool Kit", offer: "$15 off select automotive & tool kits", code: "MAPLETIRES15", claims: 175, topPick: false, bestSeller: true, likes: 27, dislikes: 4, img: makeSvgDataUri("Home & Auto Tools", "$15 Off", "#047857", "#10b981") },
+        { id: "c10", storeId: "shoppers", title: "Skincare & Daily Essentials", offer: "20% off select skincare & wellness items", code: "MAINCARE20", claims: 225, topPick: false, bestSeller: false, likes: 22, dislikes: 5, img: makeSvgDataUri("Skincare Essentials", "20% Off", "#be123c", "#f43f5e") },
+        { id: "c11", storeId: "green", title: "Harvest Grain Bowl & Drink", offer: "Free side salad with any grain bowl", code: "GREENBOWL", claims: 185, topPick: true, bestSeller: false, likes: 36, dislikes: 2, img: makeSvgDataUri("Harvest Grain Bowl", "Free Side Salad", "#166534", "#059669") },
+        { id: "c12", storeId: "bestbuy", title: "Portable Bluetooth Speaker", offer: "$20 off select portable speakers", code: "SOUND20", claims: 160, topPick: false, bestSeller: false, likes: 19, dislikes: 4, img: makeSvgDataUri("Bluetooth Speaker", "Save $20", "#1e40af", "#3b82f6") }
+      ];
+
+      function createDefaultState() {
+        return {
+          user: null,
+          authMode: "login",
+          searchQuery: "",
+          selectedStoreId: null,
+          selectedFlyerStore: "all",
+          coupons: INITIAL_COUPONS.map((c) => ({ ...c })),
+          userVotes: {},
+          comments: {
+            c1: [{ author: "Jordan K.", text: "Worked on my wireless headphones order at Walmart Steeles." }],
+            c3: [{ author: "Samira P.", text: "Great morning deal on Main St E—service was fast." }],
+            c4: [{ author: "Liam T.", text: "Picked up a bag of medium roast beans and saved 15%." }]
+          },
+          activeCommentCouponId: null
+        };
+      }
+
+      function loadState() {
+        const fallback = createDefaultState();
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return {
+            user: parsed && parsed.user && typeof parsed.user.name === "string" ? { name: parsed.user.name, email: parsed.user.email || "" } : null,
+            authMode: parsed && parsed.authMode === "signup" ? "signup" : "login",
+            searchQuery: typeof parsed.searchQuery === "string" ? parsed.searchQuery : "",
+            selectedStoreId: typeof parsed.selectedStoreId === "string" ? parsed.selectedStoreId : null,
+            selectedFlyerStore: typeof parsed.selectedFlyerStore === "string" ? parsed.selectedFlyerStore : "all",
+            coupons: Array.isArray(parsed.coupons) && parsed.coupons.length ? parsed.coupons : fallback.coupons,
+            userVotes: parsed && typeof parsed.userVotes === "object" && parsed.userVotes !== null ? parsed.userVotes : {},
+            comments: parsed && typeof parsed.comments === "object" && parsed.comments !== null ? parsed.comments : fallback.comments,
+            activeCommentCouponId: null
+          };
+        } catch (_err) {
+          return fallback;
+        }
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              user: state.user,
+              authMode: state.authMode,
+              searchQuery: state.searchQuery,
+              selectedStoreId: state.selectedStoreId,
+              selectedFlyerStore: state.selectedFlyerStore,
+              coupons: state.coupons,
+              userVotes: state.userVotes,
+              comments: state.comments
+            })
+          );
+        } catch (_err) {
+          // Ignore storage quota or private-mode errors
+        }
+      }
+
+      const state = loadState();
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+      }
+
+      function getStore(storeId) {
+        return (
+          STORES.find((s) => s.id === storeId) || {
+            id: "",
+            name: "Milton Store",
+            address: "Milton, ON",
+            img: makeSvgDataUri("Milton Store", "Milton, ON", "#334155", "#64748b")
+          }
+        );
+      }
+
+      function openModal(id) {
+        const modal = document.getElementById(id);
+        if (modal) modal.classList.add("open");
+      }
+
+      function closeModal(id) {
+        const modal = document.getElementById(id);
+        if (modal) modal.classList.remove("open");
+      }
+
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal(btn.dataset.close));
+      });
+
+      document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop) backdrop.classList.remove("open");
+        });
+      });
+
+      function renderAuthHeader() {
+        const container = document.getElementById("auth-controls");
+        if (!container) return;
+        if (state.user) {
+          container.innerHTML = `
+            <span style="font-size: 0.9rem; font-weight: 600;">Hi, ${escapeHtml(state.user.name)}</span>
+            <button class="small" id="logout-btn">Log Out</button>
+          `;
+          document.getElementById("logout-btn").addEventListener("click", () => {
+            state.user = null;
+            saveState();
+            renderAuthHeader();
+            showToast("Logged out");
+          });
+        } else {
+          container.innerHTML = `
+            <button class="small" id="open-login-btn">Log In</button>
+            <button class="small primary" id="open-signup-btn">Create Account</button>
+          `;
+          document.getElementById("open-login-btn").addEventListener("click", () => {
+            state.authMode = "login";
+            syncAuthModal();
+            openModal("auth-modal");
+          });
+          document.getElementById("open-signup-btn").addEventListener("click", () => {
+            state.authMode = "signup";
+            syncAuthModal();
+            openModal("auth-modal");
+          });
+        }
+      }
+
+      function syncAuthModal() {
+        const isSignup = state.authMode === "signup";
+        document.getElementById("auth-modal-title").textContent = isSignup ? "Create MiltonDeals Account" : "Log In to MiltonDeals";
+        document.getElementById("signup-name-group").style.display = isSignup ? "block" : "none";
+        document.getElementById("auth-submit-btn").textContent = isSignup ? "Create Account" : "Log In";
+        document.getElementById("toggle-auth-mode-btn").textContent = isSignup ? "Have an account? Log In" : "Create Account Instead";
+      }
+
+      document.getElementById("toggle-auth-mode-btn").addEventListener("click", () => {
+        state.authMode = state.authMode === "login" ? "signup" : "login";
+        syncAuthModal();
+      });
+
+      document.getElementById("demo-login-btn").addEventListener("click", () => {
+        state.user = { name: "Demo Shopper", email: "demo@miltondeals.ca" };
+        saveState();
+        renderAuthHeader();
+        closeModal("auth-modal");
+        showToast("Signed in as Demo Shopper");
+      });
+
+      document.getElementById("auth-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("auth-email").value.trim();
+        const nameInput = document.getElementById("auth-name").value.trim();
+        const fallbackName = email.split("@")[0] || "Shopper";
+        state.user = { name: state.authMode === "signup" && nameInput ? nameInput : fallbackName, email };
+        saveState();
+        renderAuthHeader();
+        closeModal("auth-modal");
+        showToast(`Welcome, ${state.user.name}!`);
+      });
+
+      function requireAuth(actionLabel) {
+        if (!state.user) {
+          state.authMode = "login";
+          syncAuthModal();
+          openModal("auth-modal");
+          showToast(`Log in or use Demo Shopper to ${actionLabel}`); return false; } return true; }  function voteCoupon(couponId, direction) { if (!requireAuth("vote on coupons")) return; const coupon = state.coupons.find((c) => c.id === couponId); if (!coupon) return;  const prev = state.userVotes[couponId]; if (prev === direction) { if (direction === "like") coupon.likes = Math.max(0, coupon.likes - 1); if (direction === "dislike") coupon.dislikes = Math.max(0, coupon.dislikes - 1); delete state.userVotes[couponId]; } else { if (prev === "like") coupon.likes = Math.max(0, coupon.likes - 1); if (prev === "dislike") coupon.dislikes = Math.max(0, coupon.dislikes - 1); if (direction === "like") coupon.likes += 1; if (direction === "dislike") coupon.dislikes += 1; state.userVotes[couponId] = direction; }  const netScore = coupon.likes - coupon.dislikes; if (netScore < 0) { state.coupons = state.coupons.filter((c) => c.id !== couponId); delete state.userVotes[couponId]; saveState(); renderAll(); showToast(`"${coupon.title}" removed because net score dropped below 0`);
+          return;
+        }
+
+        saveState();
+        renderCouponsSections();
+      }
+
+      function openCodeModal(couponId) {
+        const coupon = state.coupons.find((c) => c.id === couponId);
+        if (!coupon) return;
+        coupon.claims = Number(coupon.claims || 0) + 1;
+        saveState();
+
+        const store = getStore(coupon.storeId);
+        document.getElementById("code-modal-title").textContent = coupon.title;
+        const imgEl = document.getElementById("code-modal-img");
+        imgEl.src = coupon.img;
+        imgEl.alt = coupon.title;
+        document.getElementById("code-modal-store").textContent = `${store.name} •${store.address}`;
+        document.getElementById("code-modal-offer").textContent = coupon.offer;
+        document.getElementById("code-modal-val").textContent = coupon.code;
+        document.getElementById("barcode-caption").textContent = coupon.code;
+
+        const svg = document.getElementById("barcode-svg");
+        let bars = "";
+        let x = 10;
+        const codeStr = String(coupon.code || "MILTON");
+        for (let i = 0; i < codeStr.length * 4; i++) {
+          const w = (codeStr.charCodeAt(i % codeStr.length) + i) % 3 === 0 ? 4 : 2;
+          bars += `<rect x="${x}" y="4" width="${w}" height="44" fill="#0f172a"/>`;
+          x += w + 3;
+        }
+        svg.innerHTML = bars;
+
+        document.getElementById("copy-code-btn").onclick = () => {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(codeStr).then(
+              () => showToast(`Copied code ${codeStr}`), () => showToast(`Code: ${codeStr}`)
+            );
+          } else {
+            showToast(`Code: ${codeStr}`); } };  openModal("code-modal"); renderCouponsSections(); }  function openCommentsModal(couponId) { const coupon = state.coupons.find((c) => c.id === couponId); if (!coupon) return; state.activeCommentCouponId = couponId; document.getElementById("comments-modal-title").textContent = `Comments — ${coupon.title}`;
+        renderCommentsList();
+        openModal("comments-modal");
+      }
+
+      function renderCommentsList() {
+        const list = document.getElementById("comments-list");
+        const items = state.comments[state.activeCommentCouponId] || [];
+        if (!items.length) {
+          list.innerHTML = `<p class="offer-text">No comments yet. Be the first to leave feedback.</p>`;
+          return;
+        }
+        list.innerHTML = items
+          .map(
+            (item) =>
+              `<div class="comment-item"><strong>${escapeHtml(item.author)}:</strong>${escapeHtml(item.text)}</div>`
+          )
+          .join("");
+      }
+
+      document.getElementById("comment-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!requireAuth("post a comment")) return;
+        const input = document.getElementById("comment-input");
+        const text = input.value.trim();
+        if (!text || !state.activeCommentCouponId) return;
+        if (!Array.isArray(state.comments[state.activeCommentCouponId])) {
+          state.comments[state.activeCommentCouponId] = [];
+        }
+        state.comments[state.activeCommentCouponId].push({
+          author: state.user.name,
+          text
+        });
+        saveState();
+        input.value = "";
+        renderCommentsList();
+        renderCouponsSections();
+        showToast("Comment posted");
+      });
+
+      function createCouponCard(coupon) {
+        const store = getStore(coupon.storeId);
+        const netScore = coupon.likes - coupon.dislikes;
+        const commentCount = (state.comments[coupon.id] || []).length;
+        const vote = state.userVotes[coupon.id];
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <img class="card-img" src="${escapeHtml(coupon.img)}" alt="${escapeHtml(coupon.title)}" />
+          <div class="card-body">
+            <span class="store-pill">${escapeHtml(store.name)}</span>
+            <h3 class="card-title">${escapeHtml(coupon.title)}</h3>
+            <p class="offer-text">${escapeHtml(coupon.offer)}</p>
+            <div class="code-row">
+              <span class="code-val">${escapeHtml(coupon.code)}</span>
+              <button class="small primary get-code-btn">Get Code</button>
+            </div>
+            <div class="card-actions">
+              <div class="vote-group">
+                <button class="small like-btn ${vote === "like" ? "active-vote" : ""}" title="Like">👍 ${coupon.likes}</button>
+                <button class="small dislike-btn ${vote === "dislike" ? "active-vote" : ""}" title="Dislike">👎 ${coupon.dislikes}</button>
+                <span class="score-pill" title="Net score (Likes minus Dislikes)">Score ${netScore}</span>
+              </div>
+              <button class="small comment-btn">💬 ${commentCount}</button>
+            </div>
+          </div>
+        `;
+        card.querySelector(".get-code-btn").addEventListener("click", () => openCodeModal(coupon.id));
+        card.querySelector(".like-btn").addEventListener("click", () => voteCoupon(coupon.id, "like"));
+        card.querySelector(".dislike-btn").addEventListener("click", () => voteCoupon(coupon.id, "dislike"));
+        card.querySelector(".comment-btn").addEventListener("click", () => openCommentsModal(coupon.id));
+        return card;
+      }
+
+      function getFilteredCoupons() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return state.coupons.filter((c) => {
+          if (state.selectedStoreId && c.storeId !== state.selectedStoreId) return false;
+          if (!q) return true;
+          const store = getStore(c.storeId);
+          return (
+            c.title.toLowerCase().includes(q) ||
+            c.offer.toLowerCase().includes(q) ||
+            c.code.toLowerCase().includes(q) ||
+            store.name.toLowerCase().includes(q)
+          );
+        });
+      }
+
+      function renderStoreSearchPopups() {
+        const container = document.getElementById("store-search-popups");
+        const q = state.searchQuery.trim().toLowerCase();
+        if (!q) {
+          container.innerHTML = "";
+          return;
+        }
+        const matchedStores = STORES.filter(
+          (s) => s.name.toLowerCase().includes(q) || s.address.toLowerCase().includes(q)
+        );
+        if (!matchedStores.length) {
+          container.innerHTML = "";
+          return;
+        }
+        container.innerHTML = matchedStores
+          .map(
+            (s) => `
+            <button type="button" class="store-popup-card" data-store-id="${escapeHtml(s.id)}">
+              <img src="${escapeHtml(s.img)}" alt="${escapeHtml(s.name)}" />
+              <div>
+                <div style="font-weight: 700; font-size: 0.92rem;">${escapeHtml(s.name)}</div>
+                <div style="font-size: 0.78rem; color: var(--muted);">Click to view store coupons</div>
+              </div>
+            </button>
+          `
+          )
+          .join("");
+
+        container.querySelectorAll(".store-popup-card").forEach((el) => {
+          el.addEventListener("click", () => {
+            selectStore(el.dataset.storeId);
+          });
+        });
+      }
+
+      function selectStore(storeId) {
+        state.selectedStoreId = storeId;
+        saveState();
+        syncStoreBanner();
+        renderCouponsSections();
+        document.getElementById("all-coupons-section").scrollIntoView({ behavior: "smooth" });
+      }
+
+      function syncStoreBanner() {
+        const banner = document.getElementById("active-store-banner");
+        if (!state.selectedStoreId) {
+          banner.style.display = "none";
+          return;
+        }
+        const store = getStore(state.selectedStoreId);
+        banner.style.display = "flex";
+        document.getElementById("active-store-name").textContent = store.name;
+        document.getElementById("active-store-addr").textContent = store.address;
+      }
+
+      document.getElementById("exit-store-btn").addEventListener("click", () => {
+        state.selectedStoreId = null;
+        saveState();
+        syncStoreBanner();
+        renderCouponsSections();
+      });
+
+      function renderFlyers() {
+        const tabsEl = document.getElementById("flyer-tabs");
+        const gridEl = document.getElementById("flyers-grid");
+        const flyerStoreIds = [...new Set(FLYERS.map((f) => f.storeId))];
+        const tabDefs = [{ id: "all", label: "All Flyers" }].concat(
+          flyerStoreIds.map((id) => ({ id, label: getStore(id).name }))
+        );
+
+        tabsEl.innerHTML = tabDefs
+          .map(
+            (t) =>
+              `<button type="button" class="small ${state.selectedFlyerStore === t.id ? "active" : ""}" data-ftab="${escapeHtml(t.id)}">${escapeHtml(t.label)}</button>`
+          )
+          .join("");
+
+        tabsEl.querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.selectedFlyerStore = btn.dataset.ftab;
+            saveState();
+            renderFlyers();
+          });
+        });
+
+        const items = FLYERS.filter(
+          (f) => state.selectedFlyerStore === "all" || f.storeId === state.selectedFlyerStore
+        );
+
+        gridEl.innerHTML = items
+          .map((f) => {
+            const store = getStore(f.storeId);
+            const saved = Math.max(0, f.origPrice - f.salePrice).toFixed(2);
+            return `
+              <article class="card">
+                <img class="card-img" src="${escapeHtml(f.img)}" alt="${escapeHtml(f.title)}" />
+                <div class="card-body">
+                  <span class="store-pill">${escapeHtml(store.name)}</span>
+                  <h3 class="card-title">${escapeHtml(f.title)}</h3> <div class="price-line"> <span class="sale-price">$${f.salePrice.toFixed(2)}</span>
+                    <span class="orig-price">$${f.origPrice.toFixed(2)}</span> <span class="save-badge">Save $${saved}</span>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function renderTopStores() {
+        const grid = document.getElementById("top-stores-grid");
+        grid.innerHTML = STORES.map(
+          (s) => `
+            <button type="button" class="store-card" data-sid="${escapeHtml(s.id)}">
+              <img src="${escapeHtml(s.img)}" alt="${escapeHtml(s.name)}" />
+              <div>
+                <div style="font-weight: 700; font-size: 0.95rem;">${escapeHtml(s.name)}</div>
+                <div style="font-size: 0.8rem; color: var(--muted);">${escapeHtml(s.address)}</div>
+              </div>
+            </button>
+          `
+        ).join("");
+
+        grid.querySelectorAll(".store-card").forEach((el) => {
+          el.addEventListener("click", () => selectStore(el.dataset.sid));
+        });
+      }
+
+      function renderCouponsSections() {
+        const filtered = getFilteredCoupons();
+
+        const topPicksGrid = document.getElementById("top-picks-grid");
+        topPicksGrid.innerHTML = "";
+        const topPicks = filtered
+          .filter((c) => c.topPick)
+          .sort((a, b) => (b.likes - b.dislikes) - (a.likes - a.dislikes));
+        (topPicks.length ? topPicks : filtered.slice(0, 3)).forEach((c) => {
+          topPicksGrid.appendChild(createCouponCard(c));
+        });
+
+        const bestSellersGrid = document.getElementById("best-sellers-grid");
+        bestSellersGrid.innerHTML = "";
+        const bestSellers = filtered
+          .filter((c) => c.bestSeller)
+          .sort((a, b) => b.claims - a.claims);
+        (bestSellers.length ? bestSellers : filtered.slice(0, 3)).forEach((c) => {
+          bestSellersGrid.appendChild(createCouponCard(c));
+        });
+
+        const allGrid = document.getElementById("all-coupons-grid");
+        allGrid.innerHTML = "";
+        document.getElementById("coupon-count-label").textContent = `${filtered.length} active coupon(s) shown`;
+
+        if (!filtered.length) {
+          allGrid.innerHTML = `<p class="offer-text">No coupons match your current search or store filter.</p>`;
+          return;
+        }
+        filtered.forEach((c) => {
+          allGrid.appendChild(createCouponCard(c));
+        });
+      }
+
+      function renderAll() {
+        syncStoreBanner();
+        renderStoreSearchPopups();
+        renderFlyers();
+        renderTopStores();
+        renderCouponsSections();
+      }
+
+      const searchInput = document.getElementById("search-input");
+      searchInput.value = state.searchQuery;
+      searchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        saveState();
+        renderStoreSearchPopups();
+        renderCouponsSections();
+      });
+
+      document.getElementById("clear-search-btn").addEventListener("click", () => {
+        state.searchQuery = "";
+        searchInput.value = "";
+        saveState();
+        renderStoreSearchPopups();
+        renderCouponsSections();
+      });
+
+      document.getElementById("home-reset-link").addEventListener("click", () => {
+        state.selectedStoreId = null;
+        state.searchQuery = "";
+        searchInput.value = "";
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("open-ad-modal-btn").addEventListener("click", () => openModal("ad-modal"));
+      document.getElementById("open-ad-modal-btn-2").addEventListener("click", () => openModal("ad-modal"));
+
+      document.getElementById("ad-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const biz = document.getElementById("ad-business").value.trim();
+        closeModal("ad-modal");
+        e.target.reset();
+        showToast(`Ad request noted for ${biz}`);
+      });
+
+      function renderMapDirectoryFallback() {
+        const mapEl = document.getElementById("milton-map");
+        if (!mapEl) return;
+        mapEl.innerHTML = `
+          <div style="padding: 12px 12px 0; font-size: 0.9rem; color: var(--muted);">
+            Milton, ON Store Directory (43.5183° N, 79.8774° W):
+          </div>
+          <div class="map-fallback-grid">
+            ${STORES.map(
+              (s) => `
+                <div class="map-loc-item">
+                  <div style="font-weight: 700;">${escapeHtml(s.name)}</div>
+                  <div style="font-size: 0.82rem; color: var(--muted);">${escapeHtml(s.address)}</div>
+                  <div style="font-size: 0.78rem; color: var(--muted); margin-top: 4px;">${s.lat.toFixed(4)}, ${s.lng.toFixed(4)}</div>
+                </div>
+              `
+            ).join("")}
+          </div>
+        `;
+      }
+
+      function initMiltonMap() {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+        document.head.appendChild(link);
+
+        const script = document.createElement("script");
+        script.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+        script.onload = () => {
+          try {
+            if (!window.L) return renderMapDirectoryFallback();
+            const map = window.L.map("milton-map").setView([43.513, -79.876], 13);
+            window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+              attribution: "&copy; OpenStreetMap contributors"
+            }).addTo(map);
+            STORES.forEach((s) => {
+              window.L.marker([s.lat, s.lng])
+                .addTo(map)
+                .bindPopup(`<strong>${escapeHtml(s.name)}</strong><br/>${escapeHtml(s.address)}`);
+            });
+          } catch (_err) {
+            renderMapDirectoryFallback();
+          }
+        };
+        script.onerror = renderMapDirectoryFallback;
+        document.body.appendChild(script);
+      }
+
+      renderAuthHeader();
+      renderAll();
+      initMiltonMap();
+    })();
+  </script>
+</body>
+</html>
